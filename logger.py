@@ -14,15 +14,12 @@ _state_log_initialized = False
 _event_log_initialized = False
 _start_time = datetime.now()
 
-
 def log_state():
     global _frame_count, _state_log_initialized
 
-    # Stop logging after `_MAX_SECONDS` seconds
     if _frame_count > _FPS * _MAX_SECONDS:
         return
 
-    # Take a snapshot approx. once per second
     _frame_count += 1
     if _frame_count % _FPS != 0:
         return
@@ -113,7 +110,6 @@ def log_state():
         f.write(json.dumps(entry) + "\n")
 
     _state_log_initialized = True
-
 
 def log_event(event_type, **details):
     global _event_log_initialized
